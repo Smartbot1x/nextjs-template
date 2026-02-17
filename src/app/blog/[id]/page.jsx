@@ -1,5 +1,6 @@
 import CommentSection from "@/components/commentSection";
-import { getBlogPostById } from "@/lib/blog";
+/* import { getBlogPostById } from "@/lib/blog"; */
+import { getBlogPostById } from "@/lib/dal";
 import { notFound } from "next/navigation";
 
 export default async function BlogDetailPage({ params }) {

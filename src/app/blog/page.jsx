@@ -1,5 +1,5 @@
 import BlogCard from "@/components/blogCard";
-import { getAllBlogPosts } from "@/lib/blog";
+import { getAllBlogPosts } from "@/lib/dal";
 import { notFound } from "next/navigation";
 
 export default async function BlogPage() {
