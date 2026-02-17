@@ -3,7 +3,7 @@
 export async function getAllBlogPosts() {
     const res = await fetch("http://localhost:4000/posts");
     if (!res.ok) {
-        throw new Error({ message: "Failed to fetch blog post" });
+        throw new Error("Failed to fetch blog post");
     }
 
 
@@ -11,13 +11,20 @@ export async function getAllBlogPosts() {
 }
 
 export async function getBlogPostById(id) {
+    if (isNaN(id)) return { data: null };
 
     const res = await fetch(`http://localhost:4000/posts/${id}`)
     if (!res.ok) {
-        throw new Error({ message: "Failed to fetch blog post ID" });
+        /*    if (res.status === 404) {
+               return { data: null };
+           } */
+        throw new Error("Failed to fetch blog post by id");
     }
 
 
-    return await res.json();
+    const result = await res.json();
 
+    console.log(result);
+
+    return result;
 }

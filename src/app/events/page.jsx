@@ -12,12 +12,12 @@ export default async function EventsPage() {
         <section key={event.id}>
           <h2>{event.title}</h2>
           <p>{event.description}</p>
-          {/* <Image
+          <Image
             src={event.asset.url}
             alt={event.asset.altText}
             width={event.asset.width}
             height={event.asset.height}
-          /> */}
+          />
         </section>
       ))}
     </>
