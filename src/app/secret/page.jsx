@@ -1,3 +1,4 @@
+import TheList from "@/components/TheList";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -5,11 +6,14 @@ export default async function Page() {
   const cookieStore = await cookies();
   if (!cookieStore.has("accessToken")) return redirect("/no-access");
 
+  // fetcher en list af ting
+  // next: revalidate : 3600
+
   return (
     <main>
       <h1>Dette er en super hemmelig side</h1>
       <p>Der er meget hemmelig information:</p>
-
+      <TheList />
       <p>
         Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo dolor
         doloribus error earum autem placeat tempore animi molestias quas,

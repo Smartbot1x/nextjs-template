@@ -1,6 +1,6 @@
 import Comment from "../Comment";
 
-export default function CommentSection(comments) {
+export default function CommentSection({ comments }) {
   return (
     <>
       <section>
