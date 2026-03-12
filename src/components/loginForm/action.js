@@ -2,11 +2,7 @@
 import { z } from "zod"
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
-
-const loginSchema = z.object({
-    email: z.email("Indtast en gyldig email adresse."),
-    password: z.string().min(6, "Password skal være mindst 6 karakterer.")
-})
+import { loginSchema } from "@/lib/schemas"
 
 export async function loginUser(prevState, formData) {
 

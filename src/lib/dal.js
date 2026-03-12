@@ -1,6 +1,7 @@
 "use server"
+import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers"
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 export async function getAllEvents() {
     //Second line of defense (apart from proxy)
@@ -44,6 +45,14 @@ export async function getAllBlogPosts() {
 
 export async function getBlogPostById(id) {
     try {
+        if (!id) {
+            throw new Error({ message: "id is required" })
+        }
+        if (Number.isNaN(Number(id))) {
+            throw new Error("id is not number");
+        }
+
+
         const res = await fetch(`http://localhost:4000/posts/${id}`);
         if (!res.ok) {
             throw new Error("Something went wrong");
@@ -56,6 +65,7 @@ export async function getBlogPostById(id) {
         if (res.headers.get("content-type") === "application/json") {
             const rawData = await res.json();
             console.log("❤️", rawData);
+            if (!rawData.data) notFound();
             return rawData;
         }
 
@@ -67,4 +77,19 @@ export async function getBlogPostById(id) {
             message: "something went wrong on the server, try again later",
         }
     }
+}
+
+
+export async function deleteItem() {
+
+    // logik som kalder api med en delete funktion
+
+    // const res = await fetch("some/endpoint", {
+    //    method: "DELETE"
+    //    ....
+    //})
+    // revalidate
+    console.log("Vi sletter nu dette element!")
+
+    revalidatePath("/secret")
 }
